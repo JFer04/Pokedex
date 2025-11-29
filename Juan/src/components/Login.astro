@@ -1,0 +1,237 @@
+---
+// Parte del Servidor
+---
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="brand-icon">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        class="pokeball-icon"
+      >
+        <path
+          d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2zm0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8zm0 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"
+        ></path>
+        <path
+          d="M2.05 11h7.95a2 2 0 0 1 4 0h7.95a10.03 10.03 0 0 1-.55 2H14a2 2 0 0 1-4 0H2.6a10.03 10.03 0 0 1-.55-2z"
+        ></path>
+      </svg>
+    </div>
+
+    <h2 class="title">Entrenador Pokémon</h2>
+    <p class="subtitle">Ingresa tus credenciales para acceder</p>
+
+    <form id="login-form" class="login-form">
+      <div class="input-group">
+        <label for="username">Usuario</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="Ej: Ash Ketchum"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" placeholder="••••" required />
+      </div>
+
+      <button type="submit" class="btn-login"> Ingresar a la Pokédex </button>
+
+      <p id="error-msg" class="error-msg hidden">⚠ Credenciales incorrectas</p>
+    </form>
+  </div>
+</div>
+
+<script>
+  // LÓGICA (La misma que ya funcionaba)
+  const form = document.getElementById("login-form") as HTMLFormElement;
+  const errorMsg = document.getElementById("error-msg") as HTMLParagraphElement;
+  const usernameInput = document.getElementById("username") as HTMLInputElement;
+  const passwordInput = document.getElementById("password") as HTMLInputElement;
+
+  const user = localStorage.getItem("pokeUser");
+  if (user) {
+    window.location.href = "/pokedex";
+  }
+
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = usernameInput?.value;
+      const password = passwordInput?.value;
+
+      // Validación simple
+      if (username && password === "1234") {
+        localStorage.setItem("pokeUser", username);
+        window.location.href = "/pokedex";
+      } else {
+        if (errorMsg) errorMsg.classList.remove("hidden");
+        // Efecto de vibración si falla
+        const card = document.querySelector(".login-card");
+        card?.classList.add("shake");
+        setTimeout(() => card?.classList.remove("shake"), 500);
+      }
+    });
+  }
+</script>
+
+<style>
+  /* --- ESTILOS CSS PROPIOS --- */
+
+  /* 1. Contenedor Principal (Centrado perfecto) */
+  .login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Fondo limpio si falla el global, o transparente para usar el del layout */
+    padding: 1rem;
+  }
+
+  /* 2. Tarjeta del Login */
+  .login-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.05),
+      0 4px 10px rgba(0, 0, 0, 0.03);
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  /* 3. Ícono y Títulos */
+  .brand-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: #ef4444; /* Rojo Pokémon */
+  }
+  .pokeball-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  .subtitle {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  /* 4. Formulario e Inputs */
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .input-group {
+    text-align: left;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.5rem;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s ease;
+    background-color: #f8fafc;
+    color: #334155;
+    /* Esto es importante: box-sizing */
+    box-sizing: border-box;
+  }
+
+  .input-group input:focus {
+    border-color: #3b82f6; /* Azul al enfocar */
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  }
+
+  /* 5. Botón */
+  .btn-login {
+    margin-top: 0.5rem;
+    background-color: #ef4444; /* Rojo */
+    color: white;
+    padding: 0.85rem;
+    border: none;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      transform 0.1s;
+  }
+
+  .btn-login:hover {
+    background-color: #dc2626;
+  }
+
+  .btn-login:active {
+    transform: scale(0.98);
+  }
+
+  /* 6. Mensaje de Error */
+  .error-msg {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    background-color: #fef2f2;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  /* Animación de error (sacudida) */
+  .shake {
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  @keyframes shake {
+    10%,
+    90% {
+      transform: translate3d(-1px, 0, 0);
+    }
+    20%,
+    80% {
+      transform: translate3d(2px, 0, 0);
+    }
+    30%,
+    50%,
+    70% {
+      transform: translate3d(-4px, 0, 0);
+    }
+    40%,
+    60% {
+      transform: translate3d(4px, 0, 0);
+    }
+  }
+</style>
